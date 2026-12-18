@@ -1,0 +1,45 @@
+@model LikeItem
+@{
+    ViewData["Title"] = "刪除喜好商品";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="h3 mb-3">刪除喜好商品</h1>
+
+        <div class="alert alert-warning">確定要刪除這筆喜好商品嗎？刪除後無法復原。</div>
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">使用者</dt>
+                    <dd class="col-sm-8">@Model.UserName（@Model.UserId）</dd>
+
+                    <dt class="col-sm-4">產品名稱</dt>
+                    <dd class="col-sm-8">@Model.ProductName</dd>
+
+                    <dt class="col-sm-4">產品價格</dt>
+                    <dd class="col-sm-8">@Model.Price.ToString("N2")</dd>
+
+                    <dt class="col-sm-4">手續費率</dt>
+                    <dd class="col-sm-8">@Model.FeeRate.ToString("P2")</dd>
+
+                    <dt class="col-sm-4">購買數量</dt>
+                    <dd class="col-sm-8">@Model.PurchaseQuantity.ToString("N0")</dd>
+
+                    <dt class="col-sm-4">預計扣款帳號</dt>
+                    <dd class="col-sm-8">@Model.Account</dd>
+
+                    <dt class="col-sm-4">預計扣款總金額</dt>
+                    <dd class="col-sm-8">@Model.TotalAmount.ToString("N0") 元（含手續費 @Model.TotalFee.ToString("N0") 元）</dd>
+                </dl>
+            </div>
+        </div>
+
+        @* 刪除要用 POST 送出並帶 AntiForgeryToken，不能用連結直接刪除 *@
+        <form asp-action="Delete" asp-route-id="@Model.SN" method="post" class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">確定刪除</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">取消</a>
+        </form>
+    </div>
+</div>

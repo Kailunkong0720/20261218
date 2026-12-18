@@ -1,0 +1,27 @@
+@model DatabaseStatus
+@{
+    ViewData["Title"] = "資料庫設定";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="h3 mb-3">資料庫設定</h1>
+
+        <div class="card">
+            <div class="card-body">
+                <p>已完成資料庫設定，目前連線到：</p>
+                <dl class="row mb-3">
+                    <dt class="col-sm-3">SQL Server</dt>
+                    <dd class="col-sm-9">@Model.Server</dd>
+                    <dt class="col-sm-3">資料庫</dt>
+                    <dd class="col-sm-9">@Model.DatabaseName</dd>
+                </dl>
+                <a asp-controller="LikeList" asp-action="Index" class="btn btn-primary">前往喜好清單</a>
+            </div>
+        </div>
+
+        <p class="text-muted small mt-3">
+            為了安全，設定完成後無法從網頁變更。如需改連其他資料庫，請先停止 Application Server，刪除它的 <code>App_Data\database.json</code> 後重新啟動，再回到這個頁面重新設定。
+        </p>
+    </div>
+</div>

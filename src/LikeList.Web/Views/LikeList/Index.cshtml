@@ -1,0 +1,125 @@
+@model LikeListIndexViewModel
+@{
+    ViewData["Title"] = "喜好清單";
+    var currentUser = Model.CurrentUser;
+}
+
+<h1 class="h3 mb-3">喜好金融商品清單</h1>
+
+@if (currentUser == null)
+{
+    <div class="alert alert-warning">
+        資料庫中沒有任何使用者。系統目前沒有新增使用者的功能，
+        請在資料庫的 User 資料表新增使用者，或在該資料庫執行 <code>DB\03_DML.sql</code> 匯入範例資料。
+    </div>
+    return;
+}
+
+@* 使用者資訊，窄螢幕一項一行，寬度 992px 以上三欄並排 *@
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="row g-2">
+            <div class="col-12 col-lg-4">
+                <span class="text-muted">使用者：</span>@currentUser.UserName（@currentUser.UserId）
+            </div>
+            <div class="col-12 col-lg-4">
+                <span class="text-muted">聯絡電子信箱：</span>@currentUser.Email
+            </div>
+            <div class="col-12 col-lg-4">
+                <span class="text-muted">扣款帳號：</span>@currentUser.Account
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mb-3">
+    <a asp-action="Create" asp-route-userId="@currentUser.UserId" class="btn btn-primary">新增喜好商品</a>
+</div>
+
+@if (Model.Items.Count == 0)
+{
+    <div class="alert alert-light border">目前沒有喜好商品，可以點「新增喜好商品」開始建立。</div>
+}
+else
+{
+    @* 寬度小於 992px 時表格放不下，改成一筆一張卡片 *@
+    <div class="d-lg-none">
+        @foreach (var item in Model.Items)
+        {
+            <div class="card mb-2">
+                <div class="card-body">
+                    <h2 class="h6 card-title">@item.ProductName</h2>
+                    <dl class="row small mb-2">
+                        <dt class="col-6 fw-normal text-muted">產品價格</dt>
+                        <dd class="col-6 text-end mb-1 amount">@item.Price.ToString("N2")</dd>
+                        <dt class="col-6 fw-normal text-muted">手續費率</dt>
+                        <dd class="col-6 text-end mb-1 amount">@item.FeeRate.ToString("P2")</dd>
+                        <dt class="col-6 fw-normal text-muted">購買數量</dt>
+                        <dd class="col-6 text-end mb-1 amount">@item.PurchaseQuantity.ToString("N0")</dd>
+                        <dt class="col-6 fw-normal text-muted">預計扣款帳號</dt>
+                        <dd class="col-6 text-end mb-1 amount">@item.Account</dd>
+                        <dt class="col-6 fw-normal text-muted">總手續費用（元）</dt>
+                        <dd class="col-6 text-end mb-1 amount">@item.TotalFee.ToString("N0")</dd>
+                        <dt class="col-6 fw-normal text-muted">預計扣款總金額（元）</dt>
+                        <dd class="col-6 text-end mb-0 amount fw-semibold">@item.TotalAmount.ToString("N0")</dd>
+                    </dl>
+                    <div class="d-flex gap-2">
+                        <a asp-action="Edit" asp-route-id="@item.SN" class="btn btn-sm btn-outline-primary flex-fill">編輯</a>
+                        <a asp-action="Delete" asp-route-id="@item.SN" class="btn btn-sm btn-outline-danger flex-fill">刪除</a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="card bg-light">
+            <div class="card-body small">
+                <div class="d-flex justify-content-between"><span>合計總手續費用</span><span class="amount">@Model.SumTotalFee.ToString("N0") 元</span></div>
+                <div class="d-flex justify-content-between fw-semibold"><span>合計預計扣款總金額</span><span class="amount">@Model.SumTotalAmount.ToString("N0") 元</span></div>
+            </div>
+        </div>
+    </div>
+
+    @* 寬度 992px 以上顯示表格，放不下時可以左右捲動 *@
+    <div class="table-responsive d-none d-lg-block">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr class="text-nowrap">
+                    <th>產品名稱</th>
+                    <th class="text-end">產品價格</th>
+                    <th class="text-end">手續費率</th>
+                    <th class="text-end">購買數量</th>
+                    <th>預計扣款帳號</th>
+                    <th class="text-end">總手續費用（元）</th>
+                    <th class="text-end">預計扣款總金額（元）</th>
+                    <th class="text-center">操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td class="text-end amount">@item.Price.ToString("N2")</td>
+                        <td class="text-end amount">@item.FeeRate.ToString("P2")</td>
+                        <td class="text-end amount">@item.PurchaseQuantity.ToString("N0")</td>
+                        <td class="amount">@item.Account</td>
+                        <td class="text-end amount">@item.TotalFee.ToString("N0")</td>
+                        <td class="text-end amount fw-semibold">@item.TotalAmount.ToString("N0")</td>
+                        <td class="text-center text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@item.SN" class="btn btn-sm btn-outline-primary">編輯</a>
+                            <a asp-action="Delete" asp-route-id="@item.SN" class="btn btn-sm btn-outline-danger">刪除</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="table-light fw-semibold">
+                    <td colspan="5" class="text-end">合計</td>
+                    <td class="text-end amount">@Model.SumTotalFee.ToString("N0")</td>
+                    <td class="text-end amount">@Model.SumTotalAmount.ToString("N0")</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}

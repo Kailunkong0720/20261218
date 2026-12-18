@@ -1,0 +1,20 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* 表單沒有錯誤時隱藏紅色框 */
+.validation-summary-valid {
+  display: none;
+}
+
+/* 金額欄位的數字對齊 */
+.amount {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

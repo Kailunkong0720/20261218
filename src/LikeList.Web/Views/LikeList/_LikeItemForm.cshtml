@@ -1,0 +1,59 @@
+@model LikeItemFormViewModel
+@* 新增和修改共用的表單欄位，<form> 和按鈕寫在 Create 和 Edit 裡 *@
+
+<input type="hidden" asp-for="SN" />
+<input type="hidden" asp-for="UserId" />
+<input type="hidden" asp-for="UserName" />
+
+@* 顯示業務層回傳的錯誤，例如找不到使用者 *@
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="mb-3">
+    <span class="form-label d-block">使用者</span>
+    <span class="fw-semibold">@Model.UserName（@Model.UserId）</span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ProductName" class="form-label"></label>
+    <input asp-for="ProductName" class="form-control" maxlength="100" />
+    <span asp-validation-for="ProductName" class="text-danger small"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" type="number" step="0.01" min="0.01" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="FeeRate" class="form-label"></label>
+        <input asp-for="FeeRate" type="number" step="0.0001" min="0" max="1" class="form-control" aria-describedby="feeRateHelp" />
+        <div id="feeRateHelp" class="form-text">以小數輸入，例如 0.01 代表 1%。</div>
+        <span asp-validation-for="FeeRate" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="PurchaseQuantity" class="form-label"></label>
+        <input asp-for="PurchaseQuantity" type="number" step="1" min="1" class="form-control" />
+        <span asp-validation-for="PurchaseQuantity" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Account" class="form-label"></label>
+        <input asp-for="Account" inputmode="numeric" maxlength="16" class="form-control" />
+        <span asp-validation-for="Account" class="text-danger small"></span>
+    </div>
+</div>
+
+@* 金額試算，由 like-item-form.js 依照輸入的價格、手續費率和數量計算。
+   預設隱藏，瀏覽器不能執行 JavaScript 時就不會出現。 *@
+<div id="feePreview" class="mb-2" aria-live="polite" hidden>
+    <div id="feePreviewHint" class="text-muted small">輸入產品價格、手續費率與購買數量後，這裡會顯示試算的金額。</div>
+    <div id="feePreviewResult" class="text-danger" hidden>
+        <div id="feePreviewFee"></div>
+        <div id="feePreviewTotal"></div>
+    </div>
+</div>
+
+<p class="text-muted small">總手續費與預計扣款總金額會在儲存時由系統計算（四捨五入到元）。</p>
