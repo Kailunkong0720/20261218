@@ -1,0 +1,87 @@
+@model DatabaseSetupViewModel
+@{
+    ViewData["Title"] = "資料庫設定";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="h3 mb-2">資料庫設定</h1>
+        <p class="text-muted">
+            第一次使用請輸入 SQL Server 的位置與登入帳號，系統會自動建立資料庫、資料表、Stored Procedure 與範例資料。
+        </p>
+
+        <div class="card">
+            <div class="card-body">
+                <form id="setupForm" asp-action="Index" method="post">
+                    @* 顯示 Application Server 回傳的錯誤，例如連不上或登入失敗 *@
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Server" class="form-label"></label>
+                        <input asp-for="Server" class="form-control" maxlength="128" placeholder="例如 192.168.1.10"
+                               autocomplete="off" aria-describedby="serverHelp" />
+                        <div id="serverHelp" class="form-text">
+                            IP 或電腦名稱。具名執行個體寫成 <code>192.168.1.10\SQLEXPRESS</code>，指定連接埠寫成 <code>192.168.1.10,1433</code>，本機預設執行個體可填 <code>.</code>。
+                        </div>
+                        <span asp-validation-for="Server" class="text-danger small"></span>
+                    </div>
+
+                    <fieldset class="mb-3">
+                        <legend class="form-label fs-6 mb-1">驗證方式</legend>
+                        <div class="form-check form-check-inline">
+                            <input asp-for="UseWindowsAuthentication" type="radio" value="False" id="authSql" class="form-check-input" />
+                            <label for="authSql" class="form-check-label">SQL Server 驗證（帳號密碼）</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input asp-for="UseWindowsAuthentication" type="radio" value="True" id="authWindows" class="form-check-input" />
+                            <label for="authWindows" class="form-check-label">Windows 驗證</label>
+                        </div>
+                        <div class="form-text">
+                            Windows 驗證會用「執行 Application Server 的 Windows 帳號」登入，適合資料庫與系統在同一台電腦時使用。
+                        </div>
+                    </fieldset>
+
+                    @* 選擇 Windows 驗證時，setup.js 會隱藏這個區塊 *@
+                    <div id="sqlLoginFields" class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="UserName" class="form-label"></label>
+                            <input asp-for="UserName" class="form-control" maxlength="128" autocomplete="off" />
+                            <span asp-validation-for="UserName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Password" class="form-label"></label>
+                            <input asp-for="Password" class="form-control" maxlength="128" autocomplete="new-password" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="DatabaseName" class="form-label"></label>
+                        <input asp-for="DatabaseName" class="form-control" maxlength="100" aria-describedby="databaseNameHelp" />
+                        <div id="databaseNameHelp" class="form-text">不存在會自動建立；已存在則沿用其中的資料表與資料。</div>
+                        <span asp-validation-for="DatabaseName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input asp-for="CreateSampleData" class="form-check-input" aria-describedby="sampleDataHelp" />
+                        <label asp-for="CreateSampleData" class="form-check-label"></label>
+                        <div id="sampleDataHelp" class="form-text">
+                            匯入 1 位範例使用者與 2 筆喜好商品，只在資料表完全沒有資料時匯入，不會覆蓋既有資料。系統目前沒有新增使用者的功能，建議勾選。
+                        </div>
+                    </div>
+
+                    <button id="setupSubmit" type="submit" class="btn btn-primary">開始設定</button>
+                </form>
+            </div>
+        </div>
+
+        <p class="text-muted small mt-3">
+            密碼會加密後保存在 Application Server，不會顯示在任何畫面上。為了安全，設定完成後無法從網頁變更。
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/setup.js" asp-append-version="true"></script>
+}
