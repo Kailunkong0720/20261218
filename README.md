@@ -33,7 +33,7 @@ Web Server 只負責畫面，資料都向 Application Server 取得，只有 App
 ├─ tests/
 │  └─ LikeList.Tests/          單元測試、API 測試、整合測試
 ├─ docs/                       開發報告、程式規格書與畫面截圖
-├─ requirement.txt             前端套件清單
+├─ requirement.txt             前端套件清單，執行前要先下載
 └─ start.ps1                   同時啟動 API 與網站
 ```
 
@@ -43,13 +43,15 @@ Web Server 只負責畫面，資料都向 Application Server 取得，只有 App
 
 ### 1. 下載套件
 
+前端套件（Bootstrap、jQuery 等）的檔案太多，所以 repo 和壓縮檔裡都沒有放，只把需要的套件列在 `requirement.txt`，執行前要先下載。
+
 下載[壓縮檔](https://github.com/Kailunkong0720/20261218/raw/main/financial-product-like-list.zip)並解壓縮（或是直接 clone 這個 repo），在有 `requirement.txt` 的資料夾打開 PowerShell，執行：
 
 ```powershell
 curl.exe -K requirement.txt
 ```
 
-這個指令會下載 Bootstrap 和 jQuery 等前端套件，只需要執行一次。完成後會列出 5 個檔案，前面都是 `200` 就代表下載成功。C# 的套件在編譯時會自動下載，不用另外安裝。
+這個指令只需要執行一次。完成後會列出 5 個檔案，前面都是 `200` 就代表下載成功。C# 的套件在編譯時會自動下載，不用另外安裝。
 
 ### 2. 啟動
 
