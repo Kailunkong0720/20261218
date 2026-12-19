@@ -486,9 +486,10 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-# PDF 和 Word 檔不放進版本控制
+# Word 檔和 PDF 不放進版本控制，只有規格報告書的 PDF 例外
 *.pdf
 *.docx
+!docs/金融商品喜好紀錄系統_規格報告書.pdf
 
 # 前端套件，用 requirement.txt 下載
 src/LikeList.Web/wwwroot/lib/
