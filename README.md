@@ -46,7 +46,7 @@ Web Server 只負責畫面，資料都向 Application Server 取得，只有 App
 
 前端套件（Bootstrap、jQuery 等）的檔案太多，所以 repo 和壓縮檔裡都沒有放，只把需要的套件列在 `requirement.txt`，執行前要先下載。
 
-下載[壓縮檔](https://github.com/Kailunkong0720/20261218/raw/main/financial-product-like-list.zip)並解壓縮（或是直接 clone 這個 repo），在有 `requirement.txt` 的資料夾打開 PowerShell，執行：
+下載[壓縮檔](https://github.com/Kailunkong0720/20261218/raw/main/LikeList.zip)並解壓縮（或是直接 clone 這個 repo），在有 `requirement.txt` 的資料夾打開 PowerShell，執行：
 
 ```powershell
 curl.exe -K requirement.txt
