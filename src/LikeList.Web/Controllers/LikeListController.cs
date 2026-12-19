@@ -6,8 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace LikeList.Web.Controllers;
 
 /// <summary>
-/// 喜好清單的頁面，包含查詢、新增、修改和刪除。
-/// 這裡只處理畫面的流程，資料都透過 LikeListApiClient 向 Application Server 取得或修改。
+/// 喜好清單的頁面，資料都透過 LikeListApiClient 呼叫 API。
 /// </summary>
 public class LikeListController : Controller
 {
@@ -25,7 +24,7 @@ public class LikeListController : Controller
     // GET: /LikeList
     public async Task<IActionResult> Index()
     {
-        // 系統只給一個人使用，所以直接取第一位使用者
+        // 只有一個人使用，所以直接取第一位
         var users = await _api.GetUsersAsync();
         var currentUser = users.FirstOrDefault();
 
@@ -56,7 +55,7 @@ public class LikeListController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        // 扣款帳號先帶入使用者的帳號，數量預設為 1
+        // 扣款帳號先帶入使用者的帳號
         var model = new LikeItemFormViewModel
         {
             UserId = user.UserId,
@@ -92,7 +91,7 @@ public class LikeListController : Controller
 
     #region 修改
 
-    // GET: /LikeList/Edit/5（5 是喜好清單的流水序號 SN）
+    // GET: /LikeList/Edit/5
     public async Task<IActionResult> Edit(int id)
     {
         var item = await _api.GetLikeItemAsync(id);
@@ -129,7 +128,7 @@ public class LikeListController : Controller
 
     #region 刪除
 
-    // GET: /LikeList/Delete/5，顯示確認畫面
+    // GET: /LikeList/Delete/5（確認畫面）
     public async Task<IActionResult> Delete(int id)
     {
         var item = await _api.GetLikeItemAsync(id);
@@ -142,7 +141,7 @@ public class LikeListController : Controller
         return View(item);
     }
 
-    // POST: /LikeList/Delete/5，按下確定後才會刪除
+    // POST: /LikeList/Delete/5
     [HttpPost, ActionName("Delete")]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {

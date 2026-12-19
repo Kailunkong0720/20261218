@@ -1,11 +1,11 @@
 @model LikeItemFormViewModel
-@* 新增和修改共用的表單欄位，<form> 和按鈕寫在 Create 和 Edit 裡 *@
+@* 新增和修改共用的欄位 *@
 
 <input type="hidden" asp-for="SN" />
 <input type="hidden" asp-for="UserId" />
 <input type="hidden" asp-for="UserName" />
 
-@* 顯示業務層回傳的錯誤，例如找不到使用者 *@
+@* API 回傳的錯誤 *@
 <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
 <div class="mb-3">
@@ -46,8 +46,7 @@
     </div>
 </div>
 
-@* 金額試算，由 like-item-form.js 依照輸入的價格、手續費率和數量計算。
-   預設隱藏，瀏覽器不能執行 JavaScript 時就不會出現。 *@
+@* 金額試算，內容由 like-item-form.js 產生 *@
 <div id="feePreview" class="mb-2" aria-live="polite" hidden>
     <div id="feePreviewHint" class="text-muted small">輸入產品價格、手續費率與購買數量後，這裡會顯示試算的金額。</div>
     <div id="feePreviewResult" class="text-danger" hidden>

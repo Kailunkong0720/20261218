@@ -4,8 +4,7 @@ using LikeList.Repository.Interfaces;
 namespace LikeList.Tests.Fakes;
 
 /// <summary>
-/// 假的連線設定，資料放在記憶體，不讀寫檔案。
-/// 建立時有給連線字串代表已經設定，沒給代表還沒設定。
+/// 假的連線設定，放在記憶體。沒給連線字串代表還沒設定。
 /// </summary>
 public class FakeConnectionSettingsStore : IConnectionSettingsStore
 {
@@ -20,7 +19,7 @@ public class FakeConnectionSettingsStore : IConnectionSettingsStore
 
     public string? DatabaseName { get; private set; }
 
-    /// <summary>Save 被呼叫的次數</summary>
+    /// <summary>Save 呼叫幾次</summary>
     public int SaveCount { get; private set; }
 
     public string? GetConnectionString() => ConnectionString;

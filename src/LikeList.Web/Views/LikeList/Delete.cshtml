@@ -36,7 +36,7 @@
             </div>
         </div>
 
-        @* 刪除要用 POST 送出並帶 AntiForgeryToken，不能用連結直接刪除 *@
+        @* 刪除用 POST，不能用連結直接刪 *@
         <form asp-action="Delete" asp-route-id="@Model.SN" method="post" class="d-flex gap-2">
             <button type="submit" class="btn btn-danger">確定刪除</button>
             <a asp-action="Index" class="btn btn-outline-secondary">取消</a>

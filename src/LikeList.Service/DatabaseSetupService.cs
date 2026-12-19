@@ -8,28 +8,18 @@ using LikeList.Service.Interfaces;
 namespace LikeList.Service;
 
 /// <summary>
-/// 資料庫設定的業務邏輯。
-///
-/// 先檢查輸入，資料庫不存在就建立，接著建立資料表和 Stored Procedure，
-/// 資料表沒有資料時匯入範例資料，全部成功後才保存連線設定。
-/// 每一步都可以重複執行，中途失敗的話，修正後再設定一次就好。
-///
-/// 只有還沒設定時可以執行，設定完成後不能從網頁修改，避免別人把系統改連到其他資料庫。
-/// 已經存在的資料庫不會被清空，原本的資料表和資料都會保留。
-/// 資料庫名稱會用在 CREATE DATABASE，所以只能用英文、數字和底線。
+/// 資料庫設定。建立資料庫、資料表、Stored Procedure 和範例資料，成功後保存連線設定。
+/// 只能設定一次，資料庫原本有資料的話會保留。
 /// </summary>
 public class DatabaseSetupService : IDatabaseSetupService
 {
     private const string AlreadyConfiguredMessage =
         "資料庫已經設定完成。為了安全，設定完成後無法從網頁變更。";
 
-    /// <summary>SQL Server 內建的系統資料庫，不能拿來使用</summary>
+    // 系統資料庫不能拿來用
     private static readonly string[] SystemDatabases = ["master", "model", "msdb", "tempdb"];
 
-    /// <summary>
-    /// 同一時間只能有一個設定流程，避免兩個請求同時進來，重複建立資料庫。
-    /// 每個請求都會建立一個新的 DatabaseSetupService，所以鎖要宣告成 static 才能共用。
-    /// </summary>
+    // 避免兩個請求同時進來重複建立。每個請求都會 new 一個 Service，所以要用 static
     private static readonly SemaphoreSlim SetupLock = new(1, 1);
 
     private readonly IDatabaseInitializer _initializer;
@@ -65,7 +55,7 @@ public class DatabaseSetupService : IDatabaseSetupService
         }
         catch (DatabaseSetupException ex)
         {
-            // 連不上、登入失敗、沒有權限等錯誤，訊息在資料層已經轉成中文
+            // 訊息在資料層已經轉成中文
             return ServiceResult<DatabaseSetupResult>.Invalid(ex.Message);
         }
         finally
@@ -76,40 +66,36 @@ public class DatabaseSetupService : IDatabaseSetupService
 
     private async Task<DatabaseSetupResult> RunSetupAsync(DatabaseSetupRequest request)
     {
-        // 資料庫還沒建立時連不進去，所以先連到 master 檢查和建立
+        // 資料庫可能還沒建立，所以先連到 master
         string serverConnectionString = SqlConnectionStrings.Build(request, "master");
         string databaseConnectionString = SqlConnectionStrings.Build(request, request.DatabaseName);
 
         var result = new DatabaseSetupResult();
 
-        // 1. 資料庫不存在就建立，位置或帳號密碼錯誤也會在這一步發現
+        // 位置或帳號密碼錯誤會在這裡發現
         if (!await _initializer.DatabaseExistsAsync(serverConnectionString, request.DatabaseName))
         {
             await _initializer.CreateDatabaseAsync(serverConnectionString, request.DatabaseName);
             result.DatabaseCreated = true;
         }
 
-        // 2. 建立資料表和 Stored Procedure
+        // 資料表和 Stored Procedure
         result.TablesCreated = await _initializer.CreateSchemaAsync(databaseConnectionString);
 
-        // 3. 沒有資料時才匯入範例資料，不會蓋掉原本的資料
+        // 原本有資料就不匯入
         if (request.CreateSampleData && !await _initializer.HasDataAsync(databaseConnectionString))
         {
             await _initializer.InsertSampleDataAsync(databaseConnectionString);
             result.SampleDataInserted = true;
         }
 
-        // 4. 全部成功才保存設定
+        // 全部成功才保存
         _settingsStore.Save(request.Server, request.DatabaseName, databaseConnectionString);
 
         return result;
     }
 
-    /// <summary>
-    /// 去掉前後的空白，null 改成空字串。
-    /// 密碼不去空白，因為空白也可能是密碼的一部分。
-    /// Windows 驗證不需要帳號密碼，直接清空。
-    /// </summary>
+    /// <summary>去掉前後空白，密碼除外（空白可能是密碼的一部分）</summary>
     private static void Normalize(DatabaseSetupRequest request)
     {
         request.Server = request.Server?.Trim() ?? string.Empty;
@@ -124,7 +110,7 @@ public class DatabaseSetupService : IDatabaseSetupService
         }
     }
 
-    /// <summary>檢查輸入的內容，回傳第一個錯誤訊息，全部正確就回傳 null</summary>
+    /// <summary>檢查輸入，回傳第一個錯誤訊息，沒有錯誤回傳 null</summary>
     private static string? Validate(DatabaseSetupRequest request)
     {
         if (request.Server.Length == 0)

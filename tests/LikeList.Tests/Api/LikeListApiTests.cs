@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace LikeList.Tests.Api;
 
 /// <summary>
-/// 測試喜好清單 API 的狀態碼、回傳內容和錯誤格式。
+/// 測試喜好清單的 API。
 /// </summary>
 public class LikeListApiTests : IDisposable
 {
@@ -34,7 +34,7 @@ public class LikeListApiTests : IDisposable
         Account = "1111999666"
     };
 
-    /// <summary>先在假的資料層放一筆資料，回傳它的流水序號</summary>
+    /// <summary>先放一筆資料，回傳流水序號</summary>
     private int SeedItem()
     {
         return _factory.LikeListRepository.Seed(CreateValidRequest().ToLikeItem()).SN;
@@ -112,7 +112,7 @@ public class LikeListApiTests : IDisposable
     [Fact]
     public async Task Post_NullFields_Returns400()
     {
-        // 直接呼叫 API 時，欄位可能是 null 或沒有給
+        // 直接呼叫 API 時，欄位可能是 null
         var response = await _client.PostAsJsonAsync("api/likelist", new { userId = (string?)null, productName = (string?)null });
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);

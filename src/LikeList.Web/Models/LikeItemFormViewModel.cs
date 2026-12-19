@@ -5,19 +5,17 @@ using LikeList.Common.Models;
 namespace LikeList.Web.Models;
 
 /// <summary>
-/// 新增和修改喜好商品的表單。
-/// 這裡的檢查結果會馬上顯示在畫面上，業務層還會再檢查一次。
-/// 數值欄位可以是 null，沒填時才會顯示自訂的「請輸入…」訊息。
+/// 新增和修改喜好商品的表單。數值用 nullable，沒填時才會顯示「請輸入…」。
 /// </summary>
 public class LikeItemFormViewModel
 {
-    /// <summary>喜好清單的流水序號，新增時是 0</summary>
+    /// <summary>流水序號，新增時是 0</summary>
     public int SN { get; set; }
 
     [Required]
     public string UserId { get; set; } = string.Empty;
 
-    /// <summary>只用來顯示，不寫入資料庫</summary>
+    /// <summary>只用來顯示</summary>
     public string? UserName { get; set; }
 
     [Display(Name = "產品名稱")]
@@ -45,7 +43,7 @@ public class LikeItemFormViewModel
     [RegularExpression(ValidationRules.AccountPattern, ErrorMessage = "扣款帳號需為 10 到 16 位數字。")]
     public string Account { get; set; } = string.Empty;
 
-    /// <summary>把表單轉成要送給 API 的資料</summary>
+    /// <summary>轉成送給 API 的資料</summary>
     public LikeItemRequest ToRequest()
     {
         return new LikeItemRequest
@@ -59,7 +57,7 @@ public class LikeItemFormViewModel
         };
     }
 
-    /// <summary>把 API 查回來的資料轉成修改表單</summary>
+    /// <summary>修改時把查到的資料帶進表單</summary>
     public static LikeItemFormViewModel FromLikeItem(LikeItem item)
     {
         return new LikeItemFormViewModel

@@ -1,8 +1,7 @@
 namespace LikeList.Common;
 
 /// <summary>
-/// 欄位的驗證規則，畫面和業務層都用這一份，才不會兩邊不一樣。
-/// 長度和小數位數要和資料表的欄位相同。
+/// 欄位的驗證規則，網站和 API 共用。長度和小數位數要和資料表一樣。
 /// </summary>
 public static class ValidationRules
 {
@@ -26,18 +25,14 @@ public static class ValidationRules
     // 扣款帳號：10 到 16 位數字
     public const string AccountPattern = @"^\d{10,16}$";
 
-    // ---------- 資料庫設定 ----------
-
-    // SQL Server 位置，可以是 IP 或主機名稱，後面可以加「\執行個體」或「,連接埠」，
-    // 例如 192.168.1.10、.\SQLEXPRESS、192.168.1.10,1433、(localdb)\MSSQLLocalDB
+    // SQL Server 位置，例如 192.168.1.10、.\SQLEXPRESS、192.168.1.10,1433、(localdb)\MSSQLLocalDB
     public const string ServerPattern = @"^[A-Za-z0-9.\-_\\,:()]+$";
     public const int ServerMaxLength = 128;
 
-    // 資料庫名稱：英文字母開頭，只能有英文、數字和底線。
-    // 名稱會用在 CREATE DATABASE，不能用參數傳入，所以不允許特殊字元
+    // 資料庫名稱會組進 CREATE DATABASE，所以只能用英文、數字和底線
     public const string DatabaseNamePattern = "^[A-Za-z][A-Za-z0-9_]*$";
     public const int DatabaseNameMaxLength = 100;
 
-    // SQL Server 帳號和密碼的長度上限，SQL Server 的限制都是 128
+    // SQL Server 的帳號和密碼最長都是 128
     public const int SqlLoginMaxLength = 128;
 }

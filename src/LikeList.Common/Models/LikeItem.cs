@@ -1,22 +1,20 @@
 namespace LikeList.Common.Models;
 
 /// <summary>
-/// 一筆喜好紀錄和它的產品資料。
-/// 查詢時由 LikeList、Product、User 三張表 JOIN 出來，
-/// 新增和修改時由資料層拆成 Product 和 LikeList 分別寫入。
+/// 一筆喜好紀錄，包含產品和使用者的資料（三張表 JOIN 的結果）。
 /// </summary>
 public class LikeItem
 {
-    /// <summary>喜好清單流水序號（主鍵）</summary>
+    /// <summary>流水序號</summary>
     public int SN { get; set; }
 
-    /// <summary>所屬使用者 ID</summary>
+    /// <summary>使用者 ID</summary>
     public string UserId { get; set; } = string.Empty;
 
     /// <summary>使用者名稱，查詢時才有值</summary>
     public string UserName { get; set; } = string.Empty;
 
-    /// <summary>使用者的聯絡信箱，查詢時才有值</summary>
+    /// <summary>聯絡信箱，查詢時才有值</summary>
     public string Email { get; set; } = string.Empty;
 
     /// <summary>對應的產品流水號</summary>

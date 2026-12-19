@@ -6,9 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace LikeList.Api.Controllers;
 
 /// <summary>
-/// 資料庫設定的 API（展示層）。
-/// GET 取得目前的設定狀態，不會回傳帳號密碼。
-/// POST 執行設定，成功回傳 200，輸入錯誤或連不上資料庫回傳 400，已經設定過回傳 409。
+/// 資料庫設定的 API（展示層），已經設定過會回傳 409。
 /// </summary>
 [ApiController]
 [Route("api/setup")]

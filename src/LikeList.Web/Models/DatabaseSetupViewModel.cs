@@ -6,8 +6,6 @@ namespace LikeList.Web.Models;
 
 /// <summary>
 /// 資料庫設定頁的表單。
-/// 這裡的檢查是為了馬上提示使用者，業務層還會再檢查一次。
-/// 其他欄位有預設值，通常只要填 SQL Server 位置和密碼。
 /// </summary>
 public class DatabaseSetupViewModel : IValidatableObject
 {
@@ -39,7 +37,7 @@ public class DatabaseSetupViewModel : IValidatableObject
     [Display(Name = "匯入範例資料")]
     public bool CreateSampleData { get; set; } = true;
 
-    /// <summary>選擇 SQL Server 驗證時，帳號和密碼才是必填</summary>
+    /// <summary>SQL Server 驗證才需要填帳號密碼</summary>
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         if (UseWindowsAuthentication)

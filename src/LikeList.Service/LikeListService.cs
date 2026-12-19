@@ -7,9 +7,7 @@ using LikeList.Service.Interfaces;
 namespace LikeList.Service;
 
 /// <summary>
-/// 喜好清單的業務邏輯。
-/// Web Server 的表單已經檢查過欄位，但是 API 可能會被直接呼叫，
-/// 所以這裡會再檢查一次，總手續費和總金額也在這裡計算。
+/// 喜好清單的業務邏輯。API 可能被直接呼叫，所以欄位在這裡會再檢查一次。
 /// </summary>
 public class LikeListService : ILikeListService
 {
@@ -46,7 +44,7 @@ public class LikeListService : ILikeListService
 
         ApplyTotals(item);
 
-        // 把新的流水序號寫回 item，API 會用它組出新資料的網址
+        // API 會用新的流水序號組出網址
         item.SN = await _likeListRepository.AddAsync(item);
 
         return ServiceResult.Success();
@@ -68,7 +66,7 @@ public class LikeListService : ILikeListService
             return ServiceResult.NotFound(NotFoundMessage);
         }
 
-        // 所屬使用者和產品流水號用資料庫的值，不用畫面傳回來的值
+        // 使用者和產品流水號以資料庫為準，不用傳進來的值
         item.UserId = existing.UserId;
         item.ProductNo = existing.ProductNo;
 
@@ -91,10 +89,7 @@ public class LikeListService : ILikeListService
         return ServiceResult.Success();
     }
 
-    /// <summary>
-    /// 去掉文字欄位前後的空白。
-    /// API 收到的欄位可能是 null，先改成空字串，後面檢查時才不會出錯。
-    /// </summary>
+    /// <summary>去掉前後空白，null 改成空字串</summary>
     private static void Normalize(LikeItem item)
     {
         item.UserId = item.UserId?.Trim() ?? string.Empty;
@@ -102,9 +97,7 @@ public class LikeListService : ILikeListService
         item.Account = item.Account?.Trim() ?? string.Empty;
     }
 
-    /// <summary>
-    /// 檢查輸入的資料，回傳第一個錯誤訊息，全部正確就回傳 null。
-    /// </summary>
+    /// <summary>檢查輸入，回傳第一個錯誤訊息，沒有錯誤回傳 null</summary>
     private static string? Validate(LikeItem item)
     {
         if (string.IsNullOrEmpty(item.ProductName))

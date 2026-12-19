@@ -1,24 +1,13 @@
-﻿/* =============================================================
-   金融商品喜好紀錄系統 - Stored Procedures
+﻿-- Stored Procedure，值都用參數傳入，沒有動態 SQL
+-- 每支只改一張表，Transaction 由程式控制
 
-   程式都透過這裡的 SP 存取資料。SP 裡沒有動態 SQL，
-   輸入的值都用參數傳入，防止 SQL Injection。
-
-   新增、修改、刪除的 SP 都只處理一張資料表。
-   需要同時改兩張表時，由資料層在同一個 Transaction 中依序呼叫。
-   ============================================================= */
-
--- 避免在 SSMS 忘了切換資料庫，把 SP 建到系統資料庫
+-- 避免忘了切換資料庫，建到 master 裡
 IF DB_NAME() IN (N'master', N'model', N'msdb', N'tempdb')
 BEGIN
     RAISERROR (N'目前在系統資料庫中，請先切換到 LikeListDB（或自訂的資料庫）再執行。', 16, 1);
-    SET NOEXEC ON;   -- 後面的批次只編譯，不執行
+    SET NOEXEC ON;   -- 後面的都不執行
 END
 GO
-
-/* =============================================================
-   User
-   ============================================================= */
 
 -- 取得所有使用者
 CREATE OR ALTER PROCEDURE dbo.usp_User_GetAll
@@ -44,10 +33,6 @@ BEGIN
     WHERE UserID = @UserID;
 END
 GO
-
-/* =============================================================
-   LikeList 查詢（JOIN 產品和使用者）
-   ============================================================= */
 
 -- 取得某位使用者的喜好清單
 CREATE OR ALTER PROCEDURE dbo.usp_LikeList_GetByUser
@@ -102,10 +87,6 @@ BEGIN
 END
 GO
 
-/* =============================================================
-   Product 異動
-   ============================================================= */
-
 -- 新增產品，並回傳產品流水號
 CREATE OR ALTER PROCEDURE dbo.usp_Product_Insert
     @ProductName    NVARCHAR(100),
@@ -115,7 +96,7 @@ CREATE OR ALTER PROCEDURE dbo.usp_Product_Insert
 AS
 BEGIN
     SET NOCOUNT ON;
-    SET XACT_ABORT ON;  -- 發生錯誤時整個交易都失敗，不會只做一半
+    SET XACT_ABORT ON;  -- 發生錯誤時整個交易都會失敗
 
     INSERT INTO dbo.Product (ProductName, Price, FeeRate)
     VALUES (@ProductName, @Price, @FeeRate);
@@ -155,10 +136,6 @@ BEGIN
     WHERE [No] = @ProductNo;
 END
 GO
-
-/* =============================================================
-   LikeList 異動
-   ============================================================= */
 
 -- 新增喜好紀錄，並回傳流水序號
 CREATE OR ALTER PROCEDURE dbo.usp_LikeList_Insert

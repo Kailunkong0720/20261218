@@ -57,7 +57,7 @@ public class SetupApiTests : IDisposable
         Assert.True(result.TablesCreated);
         Assert.True(result.SampleDataInserted);
 
-        // 狀態只有伺服器和資料庫名稱，不能出現帳號密碼
+        // 回傳的內容不能有密碼
         string statusJson = await _client.GetStringAsync("api/setup");
         var status = await _client.GetFromJsonAsync<DatabaseStatus>("api/setup");
         Assert.True(status!.IsConfigured);
@@ -104,7 +104,7 @@ public class SetupApiTests : IDisposable
     [Fact]
     public async Task DataApi_WhenNotConfigured_Returns503WithProblemType()
     {
-        // 這裡用真正的 UserRepository，還沒設定時取得連線會丟出 DatabaseNotConfiguredException
+        // 用真正的 UserRepository，還沒設定時才會丟例外
         using var factory = _factory.WithWebHostBuilder(builder =>
             builder.ConfigureTestServices(services => services.AddScoped<IUserRepository, UserRepository>()));
         using var client = factory.CreateClient();

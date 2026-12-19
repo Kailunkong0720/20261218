@@ -9,9 +9,8 @@ using Microsoft.Extensions.DependencyInjection;
 namespace LikeList.Tests.Api;
 
 /// <summary>
-/// 在記憶體中啟動 Application Server（LikeList.Api），不會佔用連接埠。
-/// 資料層換成假物件，所以不需要資料庫，也不會動到真正的設定檔。
-/// 泛型參數只是用來找到 API 專案，用 API 專案裡的哪個類別都可以。
+/// 在記憶體中啟動 API，資料層換成假的，所以不需要資料庫。
+/// UsersController 只是用來指定 API 專案。
 /// </summary>
 public sealed class TestApiFactory : WebApplicationFactory<UsersController>
 {

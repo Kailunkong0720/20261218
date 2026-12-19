@@ -7,10 +7,7 @@ namespace LikeList.Repository;
 
 /// <summary>
 /// 喜好清單的資料存取，全部透過 Stored Procedure。
-///
-/// 新增、修改、刪除一筆喜好商品時，Product 和 LikeList 兩張表都要改，
-/// 所以在同一個 Transaction 中依序呼叫兩支 SP。
-/// 都成功才 Commit，其中一步失敗就 Rollback，不會只寫入一半。
+/// 新增、修改、刪除都要改 Product 和 LikeList 兩張表，所以用 Transaction 包起來。
 /// </summary>
 public class LikeListRepository : ILikeListRepository
 {
@@ -65,7 +62,7 @@ public class LikeListRepository : ILikeListRepository
 
         try
         {
-            // 先新增產品，取得產品流水號後再新增喜好紀錄
+            // 先新增產品，拿到流水號再新增喜好紀錄
             int productNo = await InsertProductAsync(connection, transaction, item);
             int sn = await InsertLikeListAsync(connection, transaction, item, productNo);
 
@@ -107,7 +104,7 @@ public class LikeListRepository : ILikeListRepository
 
         try
         {
-            // LikeList 有外鍵參照 Product，所以要先刪喜好紀錄再刪產品
+            // LikeList 有外鍵參照 Product，所以要先刪
             await DeleteLikeListAsync(connection, transaction, sn);
             await DeleteProductAsync(connection, transaction, productNo);
 
@@ -153,7 +150,7 @@ public class LikeListRepository : ILikeListRepository
         await command.ExecuteNonQueryAsync();
     }
 
-    /// <summary>產品名稱、價格、手續費率三個參數，新增和修改都會用到</summary>
+    /// <summary>新增和修改產品共用的參數</summary>
     private static void AddProductParameters(SqlCommand command, LikeItem item)
     {
         command.Parameters.Add("@ProductName", SqlDbType.NVarChar, 100).Value = item.ProductName;
@@ -196,7 +193,7 @@ public class LikeListRepository : ILikeListRepository
         await command.ExecuteNonQueryAsync();
     }
 
-    /// <summary>購買數量、扣款帳號、總手續費、總金額四個參數，新增和修改都會用到</summary>
+    /// <summary>新增和修改喜好紀錄共用的參數</summary>
     private static void AddLikeListParameters(SqlCommand command, LikeItem item)
     {
         command.Parameters.Add("@PurchaseQuantity", SqlDbType.Int).Value = item.PurchaseQuantity;

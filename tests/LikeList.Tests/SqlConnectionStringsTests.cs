@@ -5,7 +5,7 @@ using Microsoft.Data.SqlClient;
 namespace LikeList.Tests;
 
 /// <summary>
-/// 測試用輸入的內容組出連線字串。
+/// 測試連線字串。
 /// </summary>
 public class SqlConnectionStringsTests
 {
@@ -26,7 +26,7 @@ public class SqlConnectionStringsTests
     [Fact]
     public void Build_PasswordWithSpecialCharacters_IsNotParsedAsOtherSettings()
     {
-        // 密碼裡有其他連線參數時，也只會當成密碼
+        // 密碼裡有其他連線參數，也只能當成密碼
         const string password = "abc;Database=master;Integrated Security=true";
         var request = new DatabaseSetupRequest { Server = "db01", UserName = "sa", Password = password };
 
