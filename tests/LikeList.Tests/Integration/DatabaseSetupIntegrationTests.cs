@@ -8,10 +8,7 @@ using Microsoft.Data.SqlClient;
 namespace LikeList.Tests.Integration;
 
 /// <summary>
-/// 在真正的 SQL Server 上執行資料庫設定。
-/// 用 LIKELIST_TEST_DB 的伺服器和登入方式，另外建立一個臨時資料庫，測試完就刪除，
-/// 不會動到 LikeListDB。
-/// 主要是確認用程式執行 DB 資料夾的腳本，結果和用 sqlcmd 執行相同。
+/// 在真正的 SQL Server 上測試資料庫設定，用臨時的資料庫，測完就刪除。
 /// </summary>
 public class DatabaseSetupIntegrationTests
 {
@@ -23,7 +20,7 @@ public class DatabaseSetupIntegrationTests
 
         try
         {
-            // 第一次設定，會建立資料庫、資料表、SP 和範例資料
+            // 第一次設定，全部都要建立
             var settings = new FakeConnectionSettingsStore();
             var first = await new DatabaseSetupService(new DatabaseInitializer(), settings).SetupAsync(request);
 
@@ -32,7 +29,7 @@ public class DatabaseSetupIntegrationTests
             Assert.True(first.Data.TablesCreated);
             Assert.True(first.Data.SampleDataInserted);
 
-            // 用真正的資料層讀取，確認 SP 和範例資料都正確
+            // 用資料層讀讀看，確認 SP 和範例資料正確
             var connectionFactory = new SqlConnectionFactory(settings);
             Assert.Single(await new UserRepository(connectionFactory).GetAllAsync());
 
@@ -40,7 +37,7 @@ public class DatabaseSetupIntegrationTests
             Assert.Equal(2, likes.Count);
             Assert.Equal(45700m, likes.Sum(item => item.TotalAmount));
 
-            // 第二次設定同一個資料庫，會沿用原本的資料，不會重建也不會重複匯入
+            // 第二次設定同一個資料庫，要沿用原本的資料
             var second = await new DatabaseSetupService(new DatabaseInitializer(), new FakeConnectionSettingsStore())
                 .SetupAsync(CreateRequest(databaseName));
 
@@ -59,7 +56,7 @@ public class DatabaseSetupIntegrationTests
     [DatabaseFact]
     public async Task SetupAsync_WrongLogin_ReturnsFriendlyMessage()
     {
-        // 用不存在的帳號測試，才不會讓真正的帳號（例如 sa）被鎖定
+        // 用不存在的帳號，才不會把 sa 鎖住
         var request = CreateRequest("LikeListDB");
         request.UseWindowsAuthentication = false;
         request.UserName = "likelist_no_such_login";
@@ -71,7 +68,7 @@ public class DatabaseSetupIntegrationTests
         Assert.StartsWith("登入失敗", result.ErrorMessage);
     }
 
-    /// <summary>用 LIKELIST_TEST_DB 的伺服器和登入方式</summary>
+    /// <summary>伺服器和登入方式跟 LIKELIST_TEST_DB 一樣</summary>
     private static DatabaseSetupRequest CreateRequest(string databaseName)
     {
         var testDb = new SqlConnectionStringBuilder(DatabaseFactAttribute.ConnectionString);
@@ -87,10 +84,9 @@ public class DatabaseSetupIntegrationTests
         };
     }
 
-    /// <summary>測試完刪除臨時資料庫</summary>
     private static async Task DropDatabaseAsync(string databaseName)
     {
-        // 先清掉連線集區，不然還有連線時無法刪除資料庫
+        // 還有連線時不能刪除，所以先清掉連線集區
         SqlConnection.ClearAllPools();
 
         var master = new SqlConnectionStringBuilder(DatabaseFactAttribute.ConnectionString) { InitialCatalog = "master" };

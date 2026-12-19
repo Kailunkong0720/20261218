@@ -7,7 +7,7 @@ using Microsoft.Data.SqlClient;
 namespace LikeList.Tests;
 
 /// <summary>
-/// 測試資料庫設定的規則，包含建立順序、保留原本的資料、只能設定一次和輸入檢查。
+/// 測試資料庫設定的流程和輸入檢查。
 /// </summary>
 public class DatabaseSetupServiceTests
 {
@@ -43,7 +43,7 @@ public class DatabaseSetupServiceTests
         Assert.True(result.Data.SampleDataInserted);
         Assert.Equal(["DatabaseExists", "CreateDatabase", "CreateSchema", "HasData", "InsertSampleData"], _initializer.Calls);
 
-        // 檢查和建立資料庫時連到 master，保存的連線字串則是連到使用者的資料庫
+        // 建立時連到 master，保存的是連到 LikeListDB 的連線字串
         Assert.Equal("master", new SqlConnectionStringBuilder(_initializer.LastServerConnectionString).InitialCatalog);
 
         var saved = new SqlConnectionStringBuilder(_settingsStore.ConnectionString);

@@ -7,11 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace LikeList.Web.ApiClients;
 
 /// <summary>
-/// 呼叫 Application Server（LikeList.Api）的類別。
-/// Web Server 不會連到資料庫，資料都從這裡向 API 查詢或修改。
-///
-/// API 回報還沒設定資料庫時，會丟出 DatabaseNotConfiguredException，
-/// 再由篩選器把使用者導向資料庫設定頁。
+/// 呼叫 LikeList.Api，網站的資料都從這裡取得。
 /// </summary>
 public class LikeListApiClient
 {
@@ -32,7 +28,7 @@ public class LikeListApiClient
         return await ReadAsync<List<User>>(response) ?? [];
     }
 
-    /// <summary>找不到使用者時回傳 null</summary>
+    /// <summary>找不到回傳 null</summary>
     public async Task<User?> GetUserAsync(string userId)
     {
         using var response = await _httpClient.GetAsync($"api/users/{Uri.EscapeDataString(userId)}");
@@ -49,7 +45,7 @@ public class LikeListApiClient
         return await ReadAsync<List<LikeItem>>(response) ?? [];
     }
 
-    /// <summary>找不到資料時回傳 null</summary>
+    /// <summary>找不到回傳 null</summary>
     public async Task<LikeItem?> GetLikeItemAsync(int sn)
     {
         using var response = await _httpClient.GetAsync($"api/likelist/{sn}");
@@ -84,11 +80,7 @@ public class LikeListApiClient
         return await ReadAsync<DatabaseStatus>(response) ?? new DatabaseStatus();
     }
 
-    /// <summary>
-    /// 執行資料庫設定。
-    /// 成功（200）時帶回這次建立了哪些東西，
-    /// 輸入錯誤或連不上資料庫（400）時回傳 Invalid，已經設定過（409）時回傳 Conflict。
-    /// </summary>
+    /// <summary>執行資料庫設定，回傳建立了哪些東西</summary>
     public async Task<ServiceResult<DatabaseSetupResult>> SetupDatabaseAsync(DatabaseSetupRequest request)
     {
         using var response = await _httpClient.PostAsJsonAsync("api/setup", request);
@@ -109,9 +101,7 @@ public class LikeListApiClient
 
     #endregion
 
-    /// <summary>
-    /// 查詢時使用，成功就讀出內容，其他錯誤丟出例外。
-    /// </summary>
+    /// <summary>讀取查詢的結果，失敗就丟例外</summary>
     private static async Task<T?> ReadAsync<T>(HttpResponseMessage response)
     {
         await ThrowIfDatabaseNotConfiguredAsync(response);
@@ -124,7 +114,7 @@ public class LikeListApiClient
         return await response.Content.ReadFromJsonAsync<T>();
     }
 
-    /// <summary>查詢單筆時使用，404 回傳 null，其他和 ReadAsync 相同</summary>
+    /// <summary>和 ReadAsync 一樣，但是 404 回傳 null</summary>
     private static async Task<T?> ReadOrNullAsync<T>(HttpResponseMessage response) where T : class
     {
         if (response.StatusCode == HttpStatusCode.NotFound)
@@ -135,11 +125,7 @@ public class LikeListApiClient
         return await ReadAsync<T>(response);
     }
 
-    /// <summary>
-    /// 把新增、修改、刪除的回應轉成 ServiceResult。
-    /// 2xx 是成功，400 和 404 是失敗，訊息取自 ProblemDetails 的 detail。
-    /// 其他狀態碼（例如 500）丟出例外。
-    /// </summary>
+    /// <summary>把新增、修改、刪除的回應轉成 ServiceResult，500 這類錯誤丟例外</summary>
     private static async Task<ServiceResult> ToServiceResultAsync(HttpResponseMessage response)
     {
         await ThrowIfDatabaseNotConfiguredAsync(response);
@@ -157,10 +143,7 @@ public class LikeListApiClient
         };
     }
 
-    /// <summary>
-    /// 回應是 503，而且 type 是「尚未設定資料庫」時，丟出 DatabaseNotConfiguredException。
-    /// 其他原因的 503 不在這裡處理。
-    /// </summary>
+    /// <summary>API 說還沒設定資料庫時丟例外，會由 Filter 導向設定頁</summary>
     private static async Task ThrowIfDatabaseNotConfiguredAsync(HttpResponseMessage response)
     {
         if (response.StatusCode != HttpStatusCode.ServiceUnavailable)
@@ -182,7 +165,7 @@ public class LikeListApiClient
         return string.IsNullOrEmpty(problem?.Detail) ? DefaultErrorMessage : problem.Detail;
     }
 
-    /// <summary>讀取 ProblemDetails，格式不符時回傳 null</summary>
+    /// <summary>讀取錯誤內容，格式不對回傳 null</summary>
     private static async Task<ProblemDetails?> ReadProblemAsync(HttpResponseMessage response)
     {
         try

@@ -5,8 +5,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 namespace LikeList.Api.Filters;
 
 /// <summary>
-/// 還沒設定資料庫時，需要用到資料庫的 API 會回傳 503，原因寫在 ProblemDetails 的 type。
-/// Web Server 收到後會把使用者導向「資料庫設定」頁面。
+/// 還沒設定資料庫時回傳 503，網站收到後會導向設定頁。
 /// </summary>
 public class DatabaseNotConfiguredExceptionFilter : IExceptionFilter
 {

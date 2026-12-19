@@ -7,7 +7,6 @@ namespace LikeList.Tests.Integration;
 
 /// <summary>
 /// 在真正的資料庫上測試資料層，主要是確認 Transaction 有作用。
-/// 要先建立好資料庫，每個測試都會清掉自己新增的資料。
 /// </summary>
 public class LikeListRepositoryTests
 {
@@ -20,8 +19,7 @@ public class LikeListRepositoryTests
         var repository = CreateRepository();
         int productCountBefore = await CountProductsAsync();
 
-        // 用不存在的使用者新增，Product 會先寫入成功，
-        // 接著 LikeList 違反外鍵而失敗，這時 Product 也要還原
+        // 使用者不存在，寫入 LikeList 會失敗，前面寫入的 Product 也要還原
         var item = CreateItem("NO_SUCH_USER");
 
         await Assert.ThrowsAsync<SqlException>(() => repository.AddAsync(item));
@@ -99,7 +97,6 @@ public class LikeListRepositoryTests
         TotalAmount = 101m
     };
 
-    /// <summary>測試時直接查詢資料表用的，正式的程式都透過 Stored Procedure</summary>
     private static async Task<int> CountProductsAsync()
     {
         await using var connection = new SqlConnection(DatabaseFactAttribute.ConnectionString);

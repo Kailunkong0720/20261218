@@ -1,7 +1,7 @@
 namespace LikeList.Common.Models;
 
 /// <summary>
-/// 目前的資料庫設定狀態，會顯示在畫面上，所以不包含帳號密碼。
+/// 目前的資料庫設定，不包含帳號密碼。
 /// </summary>
 public class DatabaseStatus
 {

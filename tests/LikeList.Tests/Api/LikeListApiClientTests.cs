@@ -5,8 +5,7 @@ using LikeList.Web.ApiClients;
 namespace LikeList.Tests.Api;
 
 /// <summary>
-/// 用 Web Server 的 LikeListApiClient 實際呼叫 Application Server，
-/// 確認兩邊的 JSON 欄位、狀態碼和錯誤訊息對得起來。
+/// 用網站的 LikeListApiClient 實際呼叫 API，確認兩邊對得起來。
 /// </summary>
 public class LikeListApiClientTests : IDisposable
 {

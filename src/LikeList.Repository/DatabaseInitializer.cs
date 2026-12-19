@@ -5,7 +5,7 @@ using Microsoft.Data.SqlClient;
 namespace LikeList.Repository;
 
 /// <summary>
-/// 建立資料庫、資料表、Stored Procedure 和範例資料，說明見 <see cref="IDatabaseInitializer"/>。
+/// 建立資料庫、資料表、Stored Procedure 和範例資料。
 /// </summary>
 public class DatabaseInitializer : IDatabaseInitializer
 {
@@ -25,9 +25,7 @@ public class DatabaseInitializer : IDatabaseInitializer
     {
         return RunAsync(serverConnectionString, async connection =>
         {
-            // CREATE DATABASE 的名稱不能用參數，所以先把名稱當成參數送到 SQL Server，
-            // 再用 QUOTENAME 加上 [] 組成指令，防止 SQL Injection。
-            // 業務層也有限制名稱只能是英文、數字和底線。
+            // CREATE DATABASE 不能直接用參數，所以用 QUOTENAME 組指令，防止 SQL Injection
             const string sql = """
                 DECLARE @sql NVARCHAR(300) = N'CREATE DATABASE ' + QUOTENAME(@DatabaseName) + N';';
                 EXEC sys.sp_executesql @sql;
@@ -47,7 +45,7 @@ public class DatabaseInitializer : IDatabaseInitializer
     {
         return RunAsync(databaseConnectionString, async connection =>
         {
-            // LikeList 是最後建立的資料表，用它判斷資料表是不是原本就有
+            // LikeList 是最後建立的，用它判斷資料表是不是原本就有
             const string sql = "SELECT CASE WHEN OBJECT_ID(N'dbo.LikeList', N'U') IS NULL THEN 0 ELSE 1 END;";
             await using var command = new SqlCommand(sql, connection);
             bool tablesExisted = (int)(await command.ExecuteScalarAsync())! == 1;
@@ -79,14 +77,10 @@ public class DatabaseInitializer : IDatabaseInitializer
         return RunAsync(databaseConnectionString, connection => SqlScript.ExecuteAsync(connection, "03_DML.sql"));
     }
 
-    /// <summary>
-    /// 開啟連線並執行指定的動作，把 SqlException 轉成中文訊息的 DatabaseSetupException。
-    ///
-    /// 設定時不使用連線集區（Pooling = false）。連線失敗後，集區會有一段時間
-    /// 直接回傳同一個錯誤，使用者改好 SQL Server 的設定後馬上重試，還是會看到舊的錯誤。
-    /// </summary>
+    /// <summary>開啟連線後執行 action，發生 SqlException 就轉成中文訊息</summary>
     private static async Task<T> RunAsync<T>(string connectionString, Func<SqlConnection, Task<T>> action)
     {
+        // 連線失敗後，連線集區會記住錯誤一段時間，改好設定馬上重試還是會失敗，所以關掉
         var builder = new SqlConnectionStringBuilder(connectionString) { Pooling = false };
 
         try

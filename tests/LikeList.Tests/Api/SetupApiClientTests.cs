@@ -9,7 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace LikeList.Tests.Api;
 
 /// <summary>
-/// 用 Web Server 的 LikeListApiClient 實際呼叫資料庫設定的 API。
+/// 用網站的 LikeListApiClient 實際呼叫資料庫設定的 API。
 /// </summary>
 public class SetupApiClientTests : IDisposable
 {

@@ -3,7 +3,7 @@ using LikeList.Repository;
 namespace LikeList.Tests;
 
 /// <summary>
-/// 測試腳本的讀取，以及用 GO 切批次。
+/// 測試讀取腳本和用 GO 切開。
 /// </summary>
 public class SqlScriptTests
 {

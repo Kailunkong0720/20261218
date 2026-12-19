@@ -5,8 +5,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 namespace LikeList.Tests.Api;
 
 /// <summary>
-/// 測試連線設定檔的保存和讀取，包含密碼加密和無法解密的情況。
-/// 每個測試使用自己的暫存資料夾，結束後會刪除。
+/// 測試連線設定檔的保存、讀取和加密。
 /// </summary>
 public class EncryptedConnectionSettingsStoreTests : IDisposable
 {
@@ -15,7 +14,7 @@ public class EncryptedConnectionSettingsStoreTests : IDisposable
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "LikeListTests_" + Guid.NewGuid().ToString("N"));
     private readonly string _filePath;
 
-    // 測試用的金鑰只存在記憶體中
+    // 測試用的金鑰，只放在記憶體
     private readonly IDataProtectionProvider _dataProtection = new EphemeralDataProtectionProvider();
 
     public EncryptedConnectionSettingsStoreTests()
@@ -51,7 +50,7 @@ public class EncryptedConnectionSettingsStoreTests : IDisposable
     {
         CreateStore().Save("192.168.1.10", "LikeListDB", ConnectionString);
 
-        // 重新建立一個物件，模擬程式重新啟動後從檔案讀回設定
+        // 重新建立物件，模擬程式重新啟動
         var reloaded = CreateStore();
 
         Assert.Equal(ConnectionString, reloaded.GetConnectionString());

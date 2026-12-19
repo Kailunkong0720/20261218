@@ -6,9 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace LikeList.Api.Controllers;
 
 /// <summary>
-/// 喜好清單的 API（展示層）。收到請求後交給業務層處理，再把結果轉成 HTTP 狀態碼和 JSON。
-/// 查詢成功回傳 200，新增 201，修改和刪除 204。
-/// 輸入錯誤回傳 400，找不到資料回傳 404，原因放在 ProblemDetails 的 detail。
+/// 喜好清單的 API（展示層）。
 /// </summary>
 [ApiController]
 [Route("api/likelist")]
@@ -60,7 +58,7 @@ public class LikeListController : ControllerBase
             return ToProblem(result);
         }
 
-        // 回傳 201，Location 標頭是新資料的網址，內容有算好的金額
+        // 回傳 201 和新資料的網址
         return CreatedAtAction(nameof(GetBySn), new { sn = item.SN }, item);
     }
 
@@ -82,7 +80,7 @@ public class LikeListController : ControllerBase
         return result.IsSuccess ? NoContent() : ToProblem(result);
     }
 
-    /// <summary>把業務層的錯誤轉成 400 或 404，訊息放在 detail</summary>
+    /// <summary>把業務層的錯誤轉成 400 或 404</summary>
     private ObjectResult ToProblem(ServiceResult result)
     {
         int statusCode = result.ErrorType == ServiceErrorType.NotFound

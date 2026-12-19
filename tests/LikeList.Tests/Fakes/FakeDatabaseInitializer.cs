@@ -4,8 +4,7 @@ using LikeList.Repository.Interfaces;
 namespace LikeList.Tests.Fakes;
 
 /// <summary>
-/// 假的 DatabaseInitializer，不會連到資料庫。
-/// 可以設定資料庫、資料表和資料原本是否存在，並記錄執行了哪些動作。
+/// 假的 DatabaseInitializer，不連資料庫，只記錄執行了哪些動作。
 /// </summary>
 public class FakeDatabaseInitializer : IDatabaseInitializer
 {
@@ -15,13 +14,13 @@ public class FakeDatabaseInitializer : IDatabaseInitializer
 
     public bool HasData { get; set; }
 
-    /// <summary>有設定時，第一個動作就會丟出這個訊息的例外，用來模擬連不上或登入失敗</summary>
+    /// <summary>有值時會丟例外，模擬連不上或登入失敗</summary>
     public string? FailWithMessage { get; set; }
 
-    /// <summary>依照順序記錄執行過的動作</summary>
+    /// <summary>執行過的動作</summary>
     public List<string> Calls { get; } = [];
 
-    /// <summary>最後一次檢查資料庫是否存在時使用的連線字串</summary>
+    /// <summary>檢查資料庫時用的連線字串</summary>
     public string? LastServerConnectionString { get; private set; }
 
     public Task<bool> DatabaseExistsAsync(string serverConnectionString, string databaseName)

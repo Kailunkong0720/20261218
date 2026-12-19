@@ -13,7 +13,7 @@
         <div class="card">
             <div class="card-body">
                 <form id="setupForm" asp-action="Index" method="post">
-                    @* 顯示 Application Server 回傳的錯誤，例如連不上或登入失敗 *@
+                    @* API 回傳的錯誤，例如登入失敗 *@
                     <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
                     <div class="mb-3">
@@ -41,7 +41,7 @@
                         </div>
                     </fieldset>
 
-                    @* 選擇 Windows 驗證時，setup.js 會隱藏這個區塊 *@
+                    @* 選 Windows 驗證時會隱藏 *@
                     <div id="sqlLoginFields" class="row">
                         <div class="col-md-6 mb-3">
                             <label asp-for="UserName" class="form-label"></label>

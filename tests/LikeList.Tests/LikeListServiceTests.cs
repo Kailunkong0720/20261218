@@ -17,7 +17,7 @@ public class LikeListServiceTests
         _service = new LikeListService(_likeListRepository, new FakeUserRepository());
     }
 
-    /// <summary>一筆正確的資料，各個測試再修改要測的欄位</summary>
+    /// <summary>正確的資料，各個測試再改要測的欄位</summary>
     private static LikeItem CreateValidItem() => new()
     {
         UserId = UserId,
@@ -42,14 +42,14 @@ public class LikeListServiceTests
         Assert.Equal(150m, saved.TotalFee);
         Assert.Equal(10150m, saved.TotalAmount);
 
-        // 新的流水序號會寫回 item，API 會用到
+        // 流水序號要寫回 item
         Assert.Equal(saved.SN, item.SN);
     }
 
     [Fact]
     public async Task AddAsync_IgnoresTotalsFromInput()
     {
-        // 前端送來的金額就算被改過，也要用系統算的
+        // 傳進來的金額不能用，要重新計算
         var item = CreateValidItem();
         item.TotalFee = 1;
         item.TotalAmount = 1;

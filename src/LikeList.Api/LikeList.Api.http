@@ -15,7 +15,7 @@ GET {{host}}/api/likelist?userId=A1236456789
 ### 查詢單筆喜好紀錄
 GET {{host}}/api/likelist/1
 
-### 新增喜好商品（回傳 201，內容有算好的金額）
+### 新增喜好商品
 POST {{host}}/api/likelist
 Content-Type: application/json
 
@@ -28,7 +28,7 @@ Content-Type: application/json
   "account": "1111999666"
 }
 
-### 輸入錯誤（回傳 400，原因在 detail）
+### 帳號格式錯誤，會回傳 400
 POST {{host}}/api/likelist
 Content-Type: application/json
 
@@ -41,7 +41,7 @@ Content-Type: application/json
   "account": "abc"
 }
 
-### 修改喜好商品（回傳 204）
+### 修改喜好商品
 PUT {{host}}/api/likelist/1
 Content-Type: application/json
 
@@ -53,15 +53,13 @@ Content-Type: application/json
   "account": "1111999666"
 }
 
-### 刪除喜好商品（回傳 204，找不到時回傳 404）
+### 刪除喜好商品，找不到會回傳 404
 DELETE {{host}}/api/likelist/999
 
-### ---------- 資料庫設定 ----------
-
-### 目前的設定狀態（不包含帳號密碼）
+### 目前的資料庫設定
 GET {{host}}/api/setup
 
-### 用 SQL Server 驗證設定資料庫（成功 200，連不上或輸入錯誤 400，已經設定過 409）
+### 設定資料庫（SQL Server 驗證）
 POST {{host}}/api/setup
 Content-Type: application/json
 
@@ -74,7 +72,7 @@ Content-Type: application/json
   "createSampleData": true
 }
 
-### 用 Windows 驗證設定資料庫（使用執行 API 的 Windows 帳號）
+### 設定資料庫（Windows 驗證）
 POST {{host}}/api/setup
 Content-Type: application/json
 

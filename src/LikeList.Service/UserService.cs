@@ -5,7 +5,7 @@ using LikeList.Service.Interfaces;
 namespace LikeList.Service;
 
 /// <summary>
-/// 使用者的業務邏輯，目前只有查詢，直接呼叫資料層。
+/// 使用者的業務邏輯，目前只有查詢。
 /// </summary>
 public class UserService : IUserService
 {

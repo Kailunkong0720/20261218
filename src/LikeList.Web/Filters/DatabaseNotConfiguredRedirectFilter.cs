@@ -5,8 +5,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 namespace LikeList.Web.Filters;
 
 /// <summary>
-/// Application Server 回報還沒設定資料庫時，把使用者導向資料庫設定頁。
-/// 所以第一次打開網站就會進入設定頁。
+/// 還沒設定資料庫時導向設定頁，所以第一次打開網站會先看到設定頁。
 /// </summary>
 public class DatabaseNotConfiguredRedirectFilter : IExceptionFilter
 {

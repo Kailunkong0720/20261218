@@ -4,8 +4,7 @@ using Microsoft.Data.SqlClient;
 namespace LikeList.Repository;
 
 /// <summary>
-/// 建立呼叫 Stored Procedure 用的 SqlCommand 和參數。
-/// 值都用 SqlParameter 傳入，不拼接字串，防止 SQL Injection。
+/// 建立呼叫 Stored Procedure 的 SqlCommand，值都用參數傳入，防止 SQL Injection。
 /// </summary>
 internal static class StoredProcedure
 {
@@ -17,9 +16,7 @@ internal static class StoredProcedure
         };
     }
 
-    /// <summary>
-    /// 建立 DECIMAL 參數，精確度和小數位數要和資料表的欄位相同。
-    /// </summary>
+    /// <summary>DECIMAL 參數，精確度和小數位數要和資料表一樣</summary>
     public static SqlParameter DecimalParameter(string name, decimal value, byte precision, byte scale)
     {
         return new SqlParameter(name, SqlDbType.Decimal)

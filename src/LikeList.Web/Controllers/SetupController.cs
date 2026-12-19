@@ -7,9 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace LikeList.Web.Controllers;
 
 /// <summary>
-/// 資料庫設定頁。
-/// 第一次使用時輸入 SQL Server 位置和帳號密碼，由 Application Server 建立資料庫。
-/// 設定完成後只會顯示目前的設定，不能再修改。
+/// 資料庫設定頁，設定完成後只顯示目前的設定，不能再改。
 /// </summary>
 public class SetupController : Controller
 {
@@ -43,14 +41,14 @@ public class SetupController : Controller
 
         var result = await _api.SetupDatabaseAsync(model.ToRequest());
 
-        // 已經有人先設定好了，回到設定頁顯示目前的設定
+        // 已經設定過了，回設定頁顯示目前的設定
         if (result.ErrorType == ServiceErrorType.Conflict)
         {
             TempData["ErrorMessage"] = result.ErrorMessage;
             return RedirectToAction(nameof(Index));
         }
 
-        // 連不上或登入失敗時留在表單顯示原因，密碼要重新輸入
+        // 連不上或登入失敗，留在表單顯示原因
         if (!result.IsSuccess)
         {
             ModelState.AddModelError(string.Empty, result.ErrorMessage);
@@ -61,7 +59,7 @@ public class SetupController : Controller
         return RedirectToAction("Index", "LikeList");
     }
 
-    /// <summary>依照這次做了哪些事，組出完成訊息</summary>
+    /// <summary>組出設定完成的訊息</summary>
     private static string BuildSuccessMessage(string databaseName, DatabaseSetupResult result)
     {
         var steps = new List<string>

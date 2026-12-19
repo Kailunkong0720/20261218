@@ -1,8 +1,7 @@
 namespace LikeList.Repository;
 
 /// <summary>
-/// 資料庫設定失敗（連不上、登入失敗、沒有權限等）。
-/// Message 已經是中文，業務層會直接回傳給畫面顯示。
+/// 資料庫設定失敗，Message 是中文，會直接顯示在畫面上。
 /// </summary>
 public class DatabaseSetupException : Exception
 {

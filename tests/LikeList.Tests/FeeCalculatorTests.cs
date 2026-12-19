@@ -20,7 +20,7 @@ public class FeeCalculatorTests
     [Fact]
     public void Calculate_HalfValue_RoundsAwayFromZero()
     {
-        // 250 × 1 × 1% = 2.5，四捨五入要是 3，不能是 2
+        // 250 × 1 × 1% = 2.5，要變成 3
         var (totalFee, totalAmount) = FeeCalculator.Calculate(250m, 0.01m, 1);
 
         Assert.Equal(3m, totalFee);

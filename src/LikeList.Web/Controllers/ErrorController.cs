@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace LikeList.Web.Controllers;
 
 /// <summary>
-/// 正式環境發生沒有處理到的例外時，顯示一般的錯誤頁，不顯示例外的細節。
+/// 正式環境的錯誤頁，不顯示例外的內容。
 /// </summary>
 public class ErrorController : Controller
 {

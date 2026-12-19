@@ -1,11 +1,11 @@
 namespace LikeList.Common.Models;
 
 /// <summary>
-/// 使用者，對應資料表 dbo.[User]。
+/// 使用者，對應 User 資料表。
 /// </summary>
 public class User
 {
-    /// <summary>使用者 ID（主鍵）</summary>
+    /// <summary>使用者 ID</summary>
     public string UserId { get; set; } = string.Empty;
 
     /// <summary>使用者名稱</summary>

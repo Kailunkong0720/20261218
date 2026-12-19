@@ -1,7 +1,4 @@
-// 資料庫設定頁使用的程式。
-// 選擇 Windows 驗證時，隱藏用不到的帳號和密碼欄位。
-// 建立資料庫可能要幾秒鐘，所以送出後停用按鈕並顯示「設定中」，避免重複送出。
-// 網站的 CSP 不允許在頁面中直接寫 script，所以寫成獨立的檔案。
+// 資料庫設定頁：選 Windows 驗證時隱藏帳號密碼，送出後停用按鈕避免重複送出
 (function () {
     'use strict';
 
@@ -14,7 +11,7 @@
         const selected = form.querySelector('input[name="UseWindowsAuthentication"]:checked');
         const useWindows = selected !== null && selected.value.toLowerCase() === 'true';
 
-        // 隱藏的欄位不會檢查，jQuery Validation 預設會略過
+        // jQuery Validation 不會檢查隱藏的欄位
         sqlLoginFields.hidden = useWindows;
     }
 
@@ -24,7 +21,7 @@
     updateLoginFields();
 
     form.addEventListener('submit', function () {
-        // 檢查沒通過時表單不會送出，按鈕要維持可以按
+        // 檢查沒通過不會送出，按鈕不能停用
         if (window.jQuery && !window.jQuery(form).valid()) {
             return;
         }

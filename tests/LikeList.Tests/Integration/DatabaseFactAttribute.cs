@@ -1,9 +1,7 @@
 namespace LikeList.Tests.Integration;
 
 /// <summary>
-/// 加在需要真正資料庫的測試上。
-/// 有設定環境變數 LIKELIST_TEST_DB（連線字串）才會執行，沒有就略過，
-/// 所以沒有 SQL Server 的電腦也能跑其他測試。
+/// 需要資料庫的測試，有設定環境變數 LIKELIST_TEST_DB（連線字串）才會執行。
 /// </summary>
 public sealed class DatabaseFactAttribute : FactAttribute
 {

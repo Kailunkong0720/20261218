@@ -15,7 +15,7 @@
     return;
 }
 
-@* 使用者資訊，窄螢幕一項一行，寬度 992px 以上三欄並排 *@
+@* 使用者資訊 *@
 <div class="card mb-3">
     <div class="card-body">
         <div class="row g-2">
@@ -42,7 +42,7 @@
 }
 else
 {
-    @* 寬度小於 992px 時表格放不下，改成一筆一張卡片 *@
+    @* 手機和平板：一筆一張卡片 *@
     <div class="d-lg-none">
         @foreach (var item in Model.Items)
         {
@@ -79,7 +79,7 @@ else
         </div>
     </div>
 
-    @* 寬度 992px 以上顯示表格，放不下時可以左右捲動 *@
+    @* 電腦：表格 *@
     <div class="table-responsive d-none d-lg-block">
         <table class="table table-hover align-middle">
             <thead class="table-light">

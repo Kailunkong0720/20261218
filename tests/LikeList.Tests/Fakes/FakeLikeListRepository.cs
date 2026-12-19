@@ -4,7 +4,7 @@ using LikeList.Repository.Interfaces;
 namespace LikeList.Tests.Fakes;
 
 /// <summary>
-/// 假的喜好清單資料層，資料放在記憶體，不連資料庫。
+/// 假的喜好清單，資料放在記憶體。
 /// </summary>
 public class FakeLikeListRepository : ILikeListRepository
 {
@@ -13,7 +13,7 @@ public class FakeLikeListRepository : ILikeListRepository
 
     public Dictionary<int, LikeItem> Items { get; } = [];
 
-    /// <summary>直接放一筆資料進去，當作資料庫原本就有的資料</summary>
+    /// <summary>先放一筆資料進去</summary>
     public LikeItem Seed(LikeItem item)
     {
         item.SN = _nextSn++;

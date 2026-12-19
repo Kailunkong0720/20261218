@@ -6,7 +6,7 @@ using Microsoft.Data.SqlClient;
 namespace LikeList.Repository;
 
 /// <summary>
-/// 使用者的資料存取，用 Stored Procedure 查詢 dbo.[User]。
+/// 使用者的資料存取，透過 Stored Procedure。
 /// </summary>
 public class UserRepository : IUserRepository
 {

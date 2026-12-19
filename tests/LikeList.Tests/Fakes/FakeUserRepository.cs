@@ -4,7 +4,7 @@ using LikeList.Repository.Interfaces;
 namespace LikeList.Tests.Fakes;
 
 /// <summary>
-/// 假的使用者資料層，資料放在記憶體，不連資料庫。
+/// 假的使用者資料，只有一位。
 /// </summary>
 public class FakeUserRepository : IUserRepository
 {

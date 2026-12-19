@@ -1,7 +1,7 @@
 namespace LikeList.Service;
 
 /// <summary>
-/// 計算總手續費和預計扣款總金額，以新台幣元為單位，四捨五入到整數。
+/// 計算總手續費和預計扣款總金額，四捨五入到元。
 /// </summary>
 public static class FeeCalculator
 {
@@ -13,7 +13,7 @@ public static class FeeCalculator
     {
         decimal subtotal = price * quantity;
 
-        // Math.Round 預設會把 2.5 捨成 2，指定 AwayFromZero 才會進位成 3
+        // Math.Round 預設 2.5 會變成 2，要加 AwayFromZero 才是四捨五入
         decimal totalFee = Math.Round(subtotal * feeRate, 0, MidpointRounding.AwayFromZero);
         decimal totalAmount = Math.Round(subtotal + totalFee, 0, MidpointRounding.AwayFromZero);
 

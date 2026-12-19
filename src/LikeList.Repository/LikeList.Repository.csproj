@@ -12,20 +12,18 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
-    <!-- SqlClient 間接引用的 10.0.15 版有已知的弱點（NU1903），所以改用修正過的版本 -->
+    <!-- SqlClient 用到的 10.0.15 版有弱點警告（NU1903），改用新版 -->
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
 
-  <!--
-    建置時把 DB 資料夾的腳本包進程式，「資料庫設定」功能執行的就是同一份檔案。
-  -->
+  <!-- 把 DB 資料夾的腳本包進程式，資料庫設定會用到 -->
   <ItemGroup>
     <EmbeddedResource Include="..\..\DB\01_DDL.sql" LogicalName="01_DDL.sql" Link="Scripts\01_DDL.sql" />
     <EmbeddedResource Include="..\..\DB\02_StoredProcedures.sql" LogicalName="02_StoredProcedures.sql" Link="Scripts\02_StoredProcedures.sql" />
     <EmbeddedResource Include="..\..\DB\03_DML.sql" LogicalName="03_DML.sql" Link="Scripts\03_DML.sql" />
   </ItemGroup>
 
-  <!-- 讓測試專案可以測試 internal 的 SqlScript -->
+  <!-- 測試會用到 internal 的 SqlScript -->
   <ItemGroup>
     <InternalsVisibleTo Include="LikeList.Tests" />
   </ItemGroup>
