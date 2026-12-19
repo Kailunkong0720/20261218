@@ -10,6 +10,7 @@
 
 - [系統開發報告](docs/系統開發報告.md)：需求、設計、題目要求對照、測試紀錄
 - [程式規格書](docs/程式規格書.md)：每個類別、方法和 Stored Procedure 的說明
+- [規格報告書（PDF）](docs/金融商品喜好紀錄系統_規格報告書.pdf)：以上兩份合併成一個檔案，方便下載和列印
 
 ## 系統架構
 
@@ -32,7 +33,7 @@ Web Server 只負責畫面，資料都向 Application Server 取得，只有 App
 │  └─ LikeList.Common/         共用層
 ├─ tests/
 │  └─ LikeList.Tests/          單元測試、API 測試、整合測試
-├─ docs/                       開發報告、程式規格書與畫面截圖
+├─ docs/                       開發報告、程式規格書、規格報告書與畫面截圖
 ├─ requirement.txt             前端套件清單，執行前要先下載
 └─ start.ps1                   同時啟動 API 與網站
 ```
